@@ -1,16 +1,41 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "enforcementledger",
+  "title": "Enforcement Ledger",
+  "description": "Search dated snapshots of Canada’s federal environmental convictions registry by reported corporation, legislation, conviction date and offence province or territory.",
+  "category": "explorers",
+  "tags": [
+    "Canada",
+    "environment",
+    "environmental law",
+    "corporate convictions"
+  ],
+  "icon": "scale",
+  "url": "/enforcementledger/",
+  "source": "https://github.com/jsdyer/enforcementledger",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Dated ECCC registry workbook captures show published corporate convictions within each edition’s five-year window, reconciled to federal record numbers.",
+    "cadence": "Weekly",
+    "probes": [
+      {
+        "url": "https://coolcode.ca/enforcementledger/data/status.json",
+        "path": [
+          "checked_at"
+        ],
+        "label": "Registry workbook checked",
+        "count_at": {
+          "path": [
+            "records"
+          ],
+          "unit": "in-window entries"
+        }
+      }
+    ]
+  },
+  "result_directory": {
+    "path": "results/",
+    "title": "Federal environmental registry lookup examples"
   }
 }

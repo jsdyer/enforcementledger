@@ -1,40 +1,27 @@
-<!doctype html>
-<html lang="en-CA">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
-</head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<!doctype html><html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}">
+<title>Look up Canadian environmental convictions by corporation and law · CoolCode</title>
+<link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}</head>
+<body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a>
+<header><a href="https://coolcode.ca/">← CoolCode.ca</a><nav><a href="./editions/">Edition archive</a><a href="./results/">Registry guide</a></nav></header>
+<main id="main"><h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p>{{COMMITMENTS}}
+<section id="lookup"><h2>Find a registry entry</h2>
+<form id="filters"><div class="wide"><label for="q">Reported corporation name</label><input id="q" type="search" maxlength="160" placeholder="Enter all or part of a name"></div>
+<div><label for="edition">Registry edition (UTC)</label><select id="edition"></select></div>
+<div><label for="province">Offence province or territory</label><select id="province"><option value="">All locations</option></select></div>
+<div class="wide"><label for="act">Published Act category</label><select id="act"><option value="">All legislation</option></select></div>
+<div class="wide"><label for="lawText">Words in legislative details</label><input id="lawText" type="search" maxlength="160" placeholder="Act, regulation or section"></div>
+<div><label for="from">Conviction date from</label><input id="from" type="date"></div>
+<div><label for="to">Conviction date through</label><input id="to" type="date"></div>
+<div class="actions"><button>Find entries</button><button id="reset" type="button" class="secondary">Clear filters</button></div></form>
+<p class="hint">Filters run in your browser. The edition determines the five-year date window.</p>
+<noscript><p>Read the <a href="./results/fisheries-act-2024/">worked Fisheries Act lookup</a> or browse the <a href="./editions/">edition archive</a> without JavaScript.</p></noscript></section>
+<section><h2>Matching registry entries</h2><p id="scope"></p><p id="status" role="status" aria-live="polite">Loading the registry edition…</p>
+<p><a id="share" hidden>Link to these filters</a></p><div id="results"></div>
+<div class="actions" id="paging" hidden><button id="prev" class="secondary">Previous</button><button id="next" class="secondary">Next</button></div></section>
+<section><h2>Changes since the preceding edition</h2><p id="comparison">The edition archive preserves each successful check.</p><div id="changes"></div></section>
+<section><h2>About the records</h2><p>Environment and Climate Change Canada and Parks Canada publish corporate convictions under selected federal environmental laws. The federal registry describes a five-year scope. Its workbook also contains older rows. This lookup includes convictions dated in the five years ending on the selected check date.</p>
+<p>Each entry links to the federal record. The offence location can differ from the corporation’s head office. An empty search means the selected edition and filters had no matching row. Warnings, tickets and other enforcement measures fall outside this registry.</p>
+<p><a href="./results/fisheries-act-2024/">Read the 2024 Fisheries Act example</a> · <a href="./results/">Explore the register by location</a> · <a href="./editions/">Download dated editions</a></p>
+<p><a href="https://www.canada.ca/en/environment-climate-change/services/environmental-enforcement/important-information.html">Federal registry scope</a> · <a href="https://environmental-protection.canada.ca/offenders-registry/Home/Export">Federal workbook (Excel)</a></p></section>
+<!-- common-use-links --></main><footer><a href="{{SOURCE_URL}}">Source and methods</a> · {{ISSUE_LINK}}</footer></body></html>

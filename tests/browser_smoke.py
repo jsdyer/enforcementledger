@@ -1,74 +1,92 @@
-"""Exercise the built starter at a project subpath in Chromium."""
+"""Exercise real released data, fixed worked filters and source links at the Pages subpath."""
 from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+import json
+import os
 from pathlib import Path
 import shutil
 import tempfile
-import sys
 import threading
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect,sync_playwright
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from build import build
+ROOT=Path(__file__).resolve().parents[1]
 
 
-class QuietHandler(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args):
         pass
 
 
 def main():
-    screenshots = ROOT / "browser-checks"
-    screenshots.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory() as temporary:
-        shutil.copytree(ROOT / "dist", Path(temporary) / "example-tool")
-        example = Path(temporary) / "preset-fixture"
-        example.mkdir()
-        shutil.copytree(ROOT / "web", example / "web")
-        shutil.copytree(ROOT / "examples/common-pages", example / "common-pages")
-        for name in ("tool.json", "README.md"):
-            shutil.copyfile(ROOT / name, example / name)
-        build(example)
-        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=temporary))
-        threading.Thread(target=server.serve_forever, daemon=True).start()
+    out=ROOT/"browser-checks"
+    out.mkdir(exist_ok=True)
+    latest=json.loads((ROOT/"web/data/status.json").read_text())
+    cfg=json.loads((ROOT/"web/guide.json").read_text())
+    editions=json.loads((ROOT/"web/data/editions.json").read_text())
+    fixed=next(e for e in editions if e["id"]==cfg["edition"])
+    rows=json.loads((ROOT/"web/data"/fixed["file"]).read_text())
+    example=[r for r in rows if cfg["act"] in r["acts"] and r["date"].startswith(str(cfg["year"])+"-")]
+    with tempfile.TemporaryDirectory() as temp:
+        shutil.copytree(ROOT/"dist",Path(temp)/"enforcementledger")
+        server=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=temp))
+        threading.Thread(target=server.serve_forever,daemon=True).start()
         try:
+            base=f"http://127.0.0.1:{server.server_port}/enforcementledger/"
             with sync_playwright() as p:
-                browser = p.chromium.launch()
-                page = browser.new_page(viewport={"width": 1280, "height": 1000})
-                errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").input_value() == "Halifax\nLangley\nHalifax\nVancouver"
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert "1 duplicate removed" in page.locator("#status").inner_text()
-                page.locator("#input").fill('<img src=x onerror="alert(1)">\n<img src=x onerror="alert(1)">')
-                assert page.locator("#output").input_value() == '<img src=x onerror="alert(1)">'
-                assert page.locator("img").count() == 0
-                page.locator("#clear").click()
-                assert page.locator("#output").input_value() == ""
-                assert "Paste one item per line" in page.locator("#status").inner_text()
-                page.locator("#sample").click()
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
-                page.set_viewport_size({"width": 390, "height": 844})
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").bounding_box()["y"] < 844
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-                page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
-                page.goto(f"http://127.0.0.1:{server.server_port}/preset-fixture/dist/remove-duplicate-cities/")
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                page.locator("#input").fill("Surrey\nSurrey\nOttawa")
-                assert page.locator("#output").input_value() == "Surrey\nOttawa"
-                page.get_by_role("button", name="Restore example").click()
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                assert not errors, errors
-                browser.close()
-            print("Browser checks passed: project subpath, sample, clear, safe text and mobile layout")
+                b=p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH") or None)
+                page=b.new_page(viewport={"width":1200,"height":900})
+                errors=[]
+                page.on("pageerror",lambda ex:errors.append(str(ex)))
+                page.goto(base)
+                expect(page.locator("#status")).to_contain_text(f"{latest['records']} matching")
+                page.screenshot(path=str(out/"desktop.png"))
+                page.set_viewport_size({"width":390,"height":844})
+                page.goto(base+"results/fisheries-act-2024/")
+                expect(page.locator("table tbody tr")).to_have_count(len(example))
+                page.get_by_role("link",name="Open the legislative text search").click()
+                expect(page.locator("#status")).to_contain_text("8 matching")
+                expect(page.locator("#lawText")).to_have_value("Fisheries Act")
+                expect(page.locator("#act")).to_have_value("")
+                page.goto(base+"results/fisheries-act-2024/")
+                page.get_by_role("link",name="Open these filters in the lookup").click()
+                expect(page.locator("#status")).to_contain_text(f"{len(example)} matching")
+                expect(page.locator("#edition")).to_have_value(fixed["id"])
+                focus=example[0]
+                page.locator("#q").fill(focus["company"].strip())
+                page.locator("#q").press("Enter")
+                expect(page.locator("article").first).to_contain_text(focus["company"].strip())
+                expect(page.locator("article a").first).to_have_attribute("href",f"https://environmental-protection.canada.ca/offenders-registry/Home/Record?RefNumber={focus['ref']}")
+                page.locator("#share").click()
+                expect(page.locator("#q")).to_have_value(focus["company"].strip())
+                page.locator("#q").fill("zzzz-unpublished-example")
+                page.locator("#q").press("Enter")
+                expect(page.locator("#status")).to_contain_text("No matching registry entry")
+                page.locator("#reset").click()
+                page.locator("#from").fill("2024-01-01")
+                page.locator("#to").fill("2023-01-01")
+                page.get_by_role("button",name="Find entries").click()
+                expect(page.locator("#status")).to_contain_text("on or before")
+                page.locator("#reset").click()
+                if fixed["records"]>8:
+                    page.locator("#next").click()
+                    expect(page.locator("#status")).to_contain_text("Showing 9")
+                    page.locator("#prev").click()
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                page.screenshot(path=str(out/"mobile.png"))
+                page.goto(base+"?edition=unknown")
+                expect(page.locator("#status")).to_contain_text("requested edition is unavailable")
+                nojs=b.new_page(java_script_enabled=False,viewport={"width":360,"height":750})
+                nojs.goto(base+"editions/")
+                expect(nojs.get_by_text(fixed["checked_at"],exact=True).first).to_be_visible()
+                nojs.goto(base+"results/fisheries-act-2024/")
+                expect(nojs.locator("table tbody tr")).to_have_count(len(example))
+                assert nojs.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                assert not errors,errors
+                b.close()
         finally:
             server.shutdown()
+    print("Browser checks passed for latest and dated editions, company, share, empty/invalid dates, mobile and no-JavaScript records.")
 
 
-if __name__ == "__main__":
+if __name__=="__main__":
     main()
