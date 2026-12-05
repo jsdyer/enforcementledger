@@ -114,7 +114,6 @@ def build(root=ROOT):
         if common and marker not in page:
             raise ValueError("Add the common-use-links marker to the main page")
         page = page.replace(marker, f'<nav aria-label="Common uses">{links}</nav>' if common else "")
-        index.write_text(render_page(page, tool, "./"), encoding="utf-8")
         for entry in common:
             directory = stage / entry["slug"]
             if directory.exists():
@@ -127,7 +126,11 @@ def build(root=ROOT):
                           url=f'{tool["url"]}{entry["slug"]}/')
             body = render_page(definition.read_text(encoding="utf-8"), preset, "../")
             (directory / "index.html").write_text(body, encoding="utf-8")
-        publish_guides(stage, tool, common)
+        current = publish_guides(stage, tool, common)
+        scope = (f"Checked {current['checked_at']}. Showing {current['records']} workbook rows dated "
+                 f"{current['start']} through {current['end']} out of {current['workbook_rows']} exported rows.")
+        page = page.replace("<!-- edition-scope -->", escape(scope))
+        index.write_text(render_page(page, tool, "./"), encoding="utf-8")
         (stage / ".nojekyll").touch()
         if output.exists():
             shutil.rmtree(output)

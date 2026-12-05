@@ -105,6 +105,14 @@ class BuildTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "immediately usable"):
             metadata(self.root)
 
+    def test_default_edition_scope_is_present_before_javascript(self):
+        build(self.root)
+        page = (self.root / "dist/index.html").read_text()
+        latest = json.loads((self.root / "web/data/status.json").read_text())
+        self.assertIn(f'<p id="scope">Checked {latest["checked_at"]}.', page)
+        self.assertIn(f'Showing {latest["records"]} workbook rows dated {latest["start"]} through {latest["end"]}', page)
+        self.assertIn('rel="canonical" href="https://coolcode.ca/enforcementledger/"', page)
+
     def test_failed_build_keeps_existing_output(self):
         build(self.root)
         existing = (self.root / "dist/index.html").read_bytes()

@@ -105,3 +105,4 @@ def publish_guides(stage,tool,common):
     for route in ["",*(p[0] for p in routes),*(p["slug"]+"/" for p in common)]:
         ET.SubElement(ET.SubElement(root,"url"),"loc").text="https://coolcode.ca"+tool["url"]+route
     ET.ElementTree(root).write(stage/"sitemap.xml",encoding="utf-8",xml_declaration=True)
+    return current
