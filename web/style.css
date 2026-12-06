@@ -18,3 +18,47 @@ table{border-collapse:collapse;margin:.8rem 0;width:min(100%,36rem)}th,td{text-a
 @media(max-width:44rem){header,main,footer{width:min(100% - 1.6rem,66rem)}main{padding:1rem 0}form{grid-template-columns:1fr}section#lookup,.example{padding:1rem}dl{grid-template-columns:1fr}dd{margin-bottom:.25rem}}
 
 header nav{display:flex;gap:.75rem;flex-wrap:wrap}.wide{grid-column:span 2}.record-date{font-variant-numeric:tabular-nums;color:var(--muted);margin:0 0 .3rem}#results h3{font:600 1.24rem/1.22 Georgia,serif}select{min-width:0}details{margin:.5rem 0 1rem}summary{cursor:pointer}code{overflow-wrap:anywhere}.table-wrap{overflow:auto}th,td{vertical-align:top}.guide-table{width:100%}#changes li{margin:.45rem 0}@media(max-width:44rem){.wide{grid-column:auto}}
+
+/* Let someone open a case or follow a count without filling out a form. */
+#filters{display:block}
+.search,.heading,.sources,.switch,.pills{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.search input{flex:1 1 15rem;min-width:0}
+.search button{flex:auto;white-space:nowrap}
+.pills{margin:.85rem 0}
+.pills:empty{display:none}
+.pills a,.sources a,#show{display:inline-flex;align-items:center;min-height:2.75rem;padding:.4rem .8rem;border-radius:.35rem;background:var(--card);border:1px solid #a18a80;text-decoration:none;font-weight:620;overflow-wrap:anywhere}
+.pills a:hover,.sources a:hover,.secondary:hover,.switch button:hover,#bars a:hover{background:#f0e2ce;color:var(--ink)}
+#show,.sources a:first-child,.switch button[aria-pressed=true]{background:#154f4d;color:white;border-color:#154f4d}
+#show:hover,.sources a:first-child:hover{background:#193c3b;text-decoration:underline}
+#advanced summary,#results summary{padding:.65rem .1rem;font-weight:650;color:var(--deep)}
+summary:focus-visible{outline:3px solid #bc6517;outline-offset:2px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:.75rem}
+.fields>*{min-width:0}
+#browse,#matches{scroll-margin-top:1rem}
+#browse{border-top:4px solid #154f4d;background:var(--card);padding:clamp(.8rem,2vw,1.5rem)}
+.switch button{background:transparent;color:#154f4d;border-color:#587471}
+#bars{display:grid;gap:.16rem}
+#bars a{display:grid;align-items:center;grid-template-columns:minmax(11rem,31%) minmax(0,1fr) 2.25rem 1rem;gap:.8rem;padding:.48rem .7rem;min-height:2.9rem;text-decoration:none;color:var(--ink);font-weight:620;background:#f6f4ec;border-left:3px solid transparent;overflow-wrap:anywhere}
+#bars a:hover{border-left-color:var(--deep)}
+#bars a strong{text-align:right;font-variant-numeric:tabular-nums}
+#bars a span:last-child{color:var(--deep);font-size:1.4rem;line-height:1}
+.track{height:1.05rem;background:#e6e4d9}
+.track i{display:block;height:100%;background:#23716a;min-width:2px}
+.heading{justify-content:space-between}
+.sort{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.sort select{width:auto;max-width:100%;font-weight:400}
+#period{color:var(--muted);font-size:.94rem}
+#results article{padding:clamp(.9rem,2vw,1.4rem);border:1px solid var(--line);border-left:4px solid #276962;background:var(--card);margin-bottom:.85rem;overflow-wrap:anywhere}
+#results article h3{font-size:clamp(1.35rem,3vw,1.7rem)}
+#results article p{max-width:78ch}
+.amount strong{font-size:1.22rem;color:#154f4d}
+.sources{margin-top:.85rem}
+#results details{margin-bottom:0}
+@media(max-width:38rem){
+  #bars a{grid-template-columns:minmax(0,1fr) 2rem .75rem;gap:.2rem .5rem}
+  #bars .track{grid-column:1/-1;grid-row:2;height:.6rem}
+  .switch button{flex:1 1 42%;padding:.4rem}
+  .search button{flex-basis:100%}
+  input[type=date]{min-width:0;max-width:100%;appearance:none}
+}
+@media(forced-colors:active){.track i{border:4px solid CanvasText}.switch button[aria-pressed=true]{outline:2px solid Highlight}}

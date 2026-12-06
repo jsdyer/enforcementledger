@@ -113,6 +113,21 @@ class BuildTests(unittest.TestCase):
         self.assertIn(f'Showing {latest["records"]} workbook rows dated {latest["start"]} through {latest["end"]}', page)
         self.assertIn('rel="canonical" href="https://coolcode.ca/enforcementledger/"', page)
 
+    def test_case_guides_are_linked_and_checked(self):
+        build(self.root)
+        directory=(self.root/"dist/results/index.html").read_text()
+        sitemap=(self.root/"dist/sitemap.xml").read_text()
+        for use in metadata(self.root)["use_cases"]:
+            self.assertIn(use["path"],sitemap)
+            self.assertIn(use["path"].split("/")[1],directory)
+            self.assertIn("Home/Record?RefNumber=",(self.root/"dist"/use["path"]/"index.html").read_text())
+        path=self.root/"web/cases.json"
+        cases=json.loads(path.read_text())
+        cases["notes"]["unmatched"]={}
+        path.write_text(json.dumps(cases))
+        with self.assertRaisesRegex(ValueError,"case references"):
+            build(self.root)
+
     def test_failed_build_keeps_existing_output(self):
         build(self.root)
         existing = (self.root / "dist/index.html").read_bytes()

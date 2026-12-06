@@ -83,7 +83,34 @@ def publish_guides(stage,tool,common):
 
     current_rows = load(current)
     by_province = Counter(r["province"] or "Unreported" for r in current_rows)
-    directory = f"""<section class="example"><h2>Fisheries Act in {year}</h2><p>Walk through a date-and-legislation lookup with the original reported names, offence provinces and federal reference numbers.</p>
+    cases=json.loads((stage/"cases.json").read_text())
+    reviewed=next(e for e in history if e["id"]==cases["edition"])
+    rows={r["ref"]:r for r in load(reviewed)}
+    if not set(cases["notes"])<=rows.keys() or not set(cases["examples"])<=cases["notes"].keys():
+        raise ValueError("Review case references against the pinned edition")
+    stories=[]
+    links=[]
+    for ref,story in cases["stories"].items():
+        row, note = rows[ref], cases["notes"][ref]
+        title,slug=story["title"],story["slug"]
+        route="results/"+slug+"/"
+        if not slug.replace("-","").isalnum() or route not in [u["path"] for u in tool["use_cases"]]:
+            raise ValueError("Check the registered case guide path")
+        detail="".join(f"<p>{escape(paragraph)}</p>" for paragraph in story["paragraphs"])
+        entry="../../?"+urlencode(dict(edition=reviewed["id"],ref=ref))+"#matches"
+        related="../../?"+urlencode(dict(edition=reviewed["id"],**story["related"]))+"#matches"
+        body=f"""
+<section class="example"><h2>{escape(row['company'])}</h2>
+<p>{escape(row['province'])} · Conviction {row['date']} · {escape(row['result'])}</p>
+<p><strong>{escape(note['outcome'])} CAD ordered</strong> · Sentencing date {note['sentenced']}</p>
+<div class="sources">{link(RECORD+ref,'Federal record '+ref)} {link(entry,'Open this entry in the ledger')}</div></section>
+<section><h2>Behind the entry</h2>{detail}<p>{link(related,story['action'])}</p></section>
+<p>CoolCode reviewed the federal case record on {cases['reviewed']}. The linked searches use the edition checked {reviewed['checked_at']}. The federal record gives the full sentencing details and any later updates.</p>
+<p>{link('../','Explore other cases')} · {link('../../editions/','Check the saved editions')}</p>"""
+        stories.append((route,title,note["summary"],body))
+        links.append("<p>"+link("./"+slug+"/",title)+"</p>")
+    directory = "<section><h2>Inside a case</h2>"+"".join(links)+"</section>"
+    directory += f"""<section class="example"><h2>Fisheries Act in {year}</h2><p>Walk through a date-and-legislation lookup with the original reported names, offence provinces and federal reference numbers.</p>
 {link('./fisheries-act-2024/','Read the dated worked example')}</section>
 <section><h2>Browse by offence province or territory</h2><p>Edition checked {current['checked_at']}. Counts are published rows with conviction dates from {current['start']} through {current['end']}. Corporations can have several entries.</p>
 {table(["Offence location","Registry entries"],[(link(search('../',edition=current['id'],province=key),key),str(count)) for key,count in sorted(by_province.items())])}</section>
@@ -97,6 +124,7 @@ def publish_guides(stage,tool,common):
     routes = [("results/","Federal environmental registry lookup examples","Explore corporate conviction records by offence province or territory and follow a dated legislation lookup.",directory),
               (ROUTE,"Fisheries Act corporate convictions in 2024","Reproduce a federal environmental registry search for corporate convictions under the Fisheries Act pollution prevention provisions.",example),
               ("editions/","Environmental registry edition archive","Download the captured record fields and inspect the workbook fingerprint and date coverage for each successful check.",archive)]
+    routes.extend(stories)
     for route,title,desc,body in routes:
         out=stage/route
         out.mkdir(parents=True)

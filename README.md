@@ -1,9 +1,9 @@
 # Enforcement Ledger
 
-[Search federal environmental convictions](https://coolcode.ca/enforcementledger/). Find a corporation as reported, choose an offence province or territory, filter by published Act category or legislative text and bound the conviction date. Follow the federal reference to read the regulator’s record. The [2024 Fisheries Act example](https://coolcode.ca/enforcementledger/results/fisheries-act-2024/) shows a reproducible lookup.
+[Explore federal environmental convictions](https://coolcode.ca/enforcementledger/). Pick a case, search for a place or incident, or select a bar to see the matching records. Start with [rosewood billiard tables](https://coolcode.ca/enforcementledger/results/rosewood-billiards/), [an eyeliner label](https://coolcode.ca/enforcementledger/results/eyeliner/) or [Tufts Cove](https://coolcode.ca/enforcementledger/results/tufts-cove/).
 
 <!-- coolcode:guide -->
-Choose a dated edition, then search part of a reported corporate name or filter by offence province, legislation and conviction date. Each edition limits the federal export to convictions dated in the five years ending on its check date. The workbook itself also contains older records. The edition archive preserves normalized rows and fingerprints. Subsequent captures distinguish an older date passing the cutoff, a reference absent from the newer capture, and altered published fields at the same federal reference.
+Try “western chorus frog” to find cases involving a pool installation, an advertising sign and power poles. Choose a bar to narrow the list by location, law, conviction year or court result. Open a federal record for the full sentence. The largest orders view ranks individual entries with reviewed amounts. Several entries can describe the same incident.
 <!-- /coolcode:guide -->
 
 ## Federal sources and dates
@@ -11,6 +11,14 @@ Choose a dated edition, then search part of a reported corporate name or filter 
 Environment and Climate Change Canada publishes the [Environmental Offenders Registry](https://environmental-protection.canada.ca/offenders-registry/Home?lang=en) for corporate convictions under selected federal laws enforced by ECCC and Parks Canada. ECCC describes a [five-year registry scope](https://www.canada.ca/en/environment-climate-change/services/environmental-enforcement/important-information.html). Other enforcement measures, such as warnings or tickets, have different coverage. Counts represent exported rows associated with unique federal reference numbers in each edition. They cannot establish how many violations occurred in a province or a company’s current compliance.
 
 The initial December 2, 2026 UTC capture found 291 rows in the [official workbook](https://environmental-protection.canada.ca/offenders-registry/Home/Export). Their conviction dates ranged from 2006-11-28 through 2026-09-10. Of these, 55 fell within 2021-12-02 through 2026-12-02 inclusive. The [lookup example](https://coolcode.ca/enforcementledger/results/fisheries-act-2024/) fixes the original edition and counts seven 2024 entries under the Fisheries Act pollution prevention category. A separate legislative-text search returns eight. The eighth is listed under “Other” and names the Fisheries Act in its details.
+
+## How to read the cases
+
+Counts use one registry reference per entry. A reference can count under several laws. Years use conviction dates and the five-year window often cuts through two calendar years at its edges. Location reflects where the offence occurred. A count cannot establish the relative safety of a place.
+
+On December 6, 2026 CoolCode checked each of the 55 [individual federal records](https://environmental-protection.canada.ca/offenders-registry/Home/Search) in the December 4 evening capture. The short accounts, dates of sentencing and Canadian dollar amounts in `web/cases.json` come from those records. The amount normally follows the registry fine field. For [reference 284](https://environmental-protection.canada.ca/offenders-registry/Home/Record?RefNumber=284) the sentencing text specifies $5,000 despite a zero in that field. Amounts can combine fines, other payments and provincial components. They omit some non-monetary conditions. No payment data or combined incident total is inferred. The largest orders view ranks the reviewed amounts first and puts entries without a reviewed figure last.
+
+The weekly collector still archives only workbook fields and reconciled reference numbers. Reviewed notes are a separate editorial layer dated on the page, even when browsing earlier editions. Notes appear only when the reference and all relevant workbook fields match the reviewed row. New or changed rows retain their official links until reviewed. Check the individual federal record for later changes, discrepancies or more detail. The saved workbook comparison ignores notes.
 
 ## Reproducing a capture
 
@@ -22,7 +30,9 @@ The edition comparison uses federal references. A recorded date can leave the la
 
 ## Expand or customize
 
-Select any edition, company, Act, province and dates directly in the lookup. The filters derive from the selected capture. The resulting link can be bookmarked to preserve the edition and filters. Network activity fetches public edition files. Search fields stay in the tab unless the visitor opens or shares a filtered link.
+Select any edition, company, Act, province and dates directly in the lookup. The filters derive from the selected capture. The resulting link can be bookmarked to preserve the edition and filters. Network activity fetches public edition files. Search fields stay in the tab unless the visitor opens or shares a filtered link. Opening a bar or filtered link sends its URL to the site. Following a federal link opens the government site. The broad search includes case notes, aliases, reference numbers and laws. The advanced name field restricts matches to the reported name.
+
+To extend the case notes, open each changed or new federal record by reference and check its company, conviction date, summary and sentencing terms. Recheck retained notes, set `edition` to the matching saved capture in `web/cases.json`, update `reviewed` and edit `notes` by reference. Keep the amounts as CAD strings with a dollar sign, disclose any source disagreement and never infer zero from a blank. Review the `examples` shortcuts, `stories` guides and corresponding `tool.json` routes. Keep the review date on the methods page current. Keep earlier editions available. The case guides link their reviewed capture. Test each related search and source before publishing.
 
 The worked example uses the pinned capture, exact Act label and conviction year in `web/guide.json`. If publishing a different legislative example, update the guide route and prose in `scripts/public_pages.py`, its links, and the browser checks. The original example’s linked edition remains available in `web/data/editions.json`. To collect a new edition install `python -m pip install -r scripts/refresh-requirements.txt` and run `python scripts/registry.py`. The collector writes only after validating the complete selection and resolving the source references. Failed CI refreshes leave the previously published data intact.
 

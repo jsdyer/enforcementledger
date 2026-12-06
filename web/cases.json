@@ -1,0 +1,335 @@
+{
+  "edition": "20261204T211314Z",
+  "reviewed": "2026-12-06",
+  "examples": {
+    "322": "Billiard tables",
+    "319": "Estée Lauder",
+    "271": "CN Rail",
+    "247": "Nova Scotia Power",
+    "252": "Site C",
+    "315": "National Defence"
+  },
+  "notes": {
+    "323": {
+      "summary": "A tank overflow at the Sault Ste. Marie mill sent an estimated 1,000 to 1,250 litres of gear oil into the St. Marys River. Two counts covered harm to fish and migratory birds.",
+      "outcome": "$1,200,000",
+      "sentenced": "2026-09-10",
+      "alias": "oil spill"
+    },
+    "322": {
+      "summary": "The company imported 119 rosewood billiard table legs from India without the required wildlife trade permit. Together they contained about 1,422 kg of protected wood.",
+      "outcome": "$25,000",
+      "sentenced": "2026-07-07"
+    },
+    "321": {
+      "summary": "A tanker entered the Akpait National Wildlife Area in Nunavut twice without permits. The court also required a notice in a local newspaper.",
+      "outcome": "$40,000",
+      "sentenced": "2026-05-08"
+    },
+    "319": {
+      "summary": "Inspectors spotted a PFAS ingredient on eyeliner labels. The company missed the advance notification requirement for Perfluorononyl Dimethicone and failed to comply with a subsequent order.",
+      "outcome": "$750,000",
+      "sentenced": "2026-01-13",
+      "alias": "Estée Lauder cosmetics forever chemicals"
+    },
+    "320": {
+      "summary": "The Gatineau chemical plant case included 12 counts involving discharges into fish habitat and one for delayed notification. The amount here covers the company alone.",
+      "outcome": "$1,350,000",
+      "sentenced": "2026-01-07"
+    },
+    "318": {
+      "summary": "Inspectors found unused electrical equipment containing PCBs in Val-des-Sources. The company failed to follow a compliance order.",
+      "outcome": "$40,000",
+      "sentenced": "2025-12-17"
+    },
+    "317": {
+      "summary": "Rinse water from concrete work on the Île-aux-Tourtes Bridge entered Lac des Deux-Montagnes. Its high pH made it harmful to fish.",
+      "outcome": "$650,000",
+      "sentenced": "2025-11-17"
+    },
+    "316": {
+      "summary": "The company failed to provide the environmental management plan that officers required under a compliance order in Laval.",
+      "outcome": "$125,000",
+      "sentenced": "2025-10-14"
+    },
+    "315": {
+      "summary": "During fence work at Canadian Forces Base Suffield, heavy equipment knocked down an active ferruginous hawk nest platform. The base reported three eggs on the ground.",
+      "outcome": "$10,000",
+      "sentenced": "2025-07-09"
+    },
+    "314": {
+      "summary": "A public complaint about mowing in Longueuil’s Sorbiers Park led to a case involving damage to at least one bobolink nest.",
+      "outcome": "$30,000",
+      "sentenced": "2025-06-12"
+    },
+    "298": {
+      "summary": "Work on an advertising sign damaged vegetation in protected western chorus frog habitat in La Prairie. The registry lists two companies separately for this incident.",
+      "outcome": "$15,000",
+      "sentenced": "2025-04-03"
+    },
+    "297": {
+      "summary": "Work on an advertising sign damaged vegetation in protected western chorus frog habitat in La Prairie. The registry lists two companies separately for this incident.",
+      "outcome": "$15,000",
+      "sentenced": "2025-04-03"
+    },
+    "270": {
+      "summary": "The Lake Tio mine case included discharges with excess nickel and others with low pH near Havre-Saint-Pierre.",
+      "outcome": "$2,000,000",
+      "sentenced": "2025-01-13"
+    },
+    "295": {
+      "summary": "Officers inspecting bicycle path work at Leamy Lake Park in Gatineau found breaches of a species protection permit.",
+      "outcome": "$75,000",
+      "sentenced": "2024-12-12"
+    },
+    "279": {
+      "summary": "The mining company obstructed officers seeking documents at Mont-Wright. The court also ordered disclosure. The registry files this Fisheries Act case under “Other”.",
+      "outcome": "$100,000",
+      "sentenced": "2024-11-18"
+    },
+    "285": {
+      "summary": "Investigators found tractor use and about 1,650 square metres of unauthorized mowing inside protected western chorus frog habitat in Longueuil.",
+      "outcome": "$12,500",
+      "sentenced": "2024-11-14"
+    },
+    "293": {
+      "summary": "An estimated 4,933 litres of jet fuel escaped from a storage system at Natashquan airport. The case concerned federal storage tank rules.",
+      "outcome": "$200,000",
+      "sentenced": "2024-10-01"
+    },
+    "265": {
+      "summary": "Officers traced a hydrocarbon discharge into Toronto’s Taylor-Massey Creek to a commercial property on Crockford Boulevard.",
+      "outcome": "$50,000",
+      "sentenced": "2024-09-17"
+    },
+    "266": {
+      "summary": "A report of visible fuel in Etobicoke Creek led to this Mississauga diesel spill case.",
+      "outcome": "$100,000",
+      "sentenced": "2024-08-15"
+    },
+    "313": {
+      "summary": "A shipment from the Netherlands included protected European eel meat. The company lacked the required import permit.",
+      "outcome": "$25,000",
+      "sentenced": "2024-08-02"
+    },
+    "271": {
+      "summary": "Two CN train derailments in 2015 near Timmins led to crude oil spills and two Fisheries Act counts. The court recorded the conviction in 2024.",
+      "outcome": "$8,000,000",
+      "sentenced": "2024-07-22",
+      "alias": "CN Rail"
+    },
+    "268": {
+      "summary": "The company imported and possessed protected wildlife specimens. Officers inspected a taxidermy shipment from Texas bound for Saskatchewan.",
+      "outcome": "$60,000",
+      "sentenced": "2024-06-11"
+    },
+    "307": {
+      "summary": "A corroded pulp mill pipe in Edmundston released an estimated 102,000 litres of process water into the Madawaska River.",
+      "outcome": "$250,000",
+      "sentenced": "2024-05-30"
+    },
+    "273": {
+      "summary": "The pulp mill discharged harmful wastewater into the Peace River in Alberta. The registry lists different dates in its conviction field and sentencing account.",
+      "outcome": "$1,000,000",
+      "sentenced": "2024-11-10"
+    },
+    "255": {
+      "summary": "The company used Perfluorononyl Dimethicone in eye and lip pencils without first supplying required information. Officers identified Lise Watier, Marcelle and Annabelle products.",
+      "outcome": "$500,000",
+      "sentenced": "2024-03-19",
+      "alias": "PFAS cosmetics forever chemicals"
+    },
+    "305": {
+      "summary": "A crude oil spill at the offshore White Rose field led to three federal offences. The record includes both fisheries and migratory bird legislation.",
+      "outcome": "$2,500,000",
+      "sentenced": "2024-04-26"
+    },
+    "256": {
+      "summary": "A blocked sewer pipe sent untreated sewage into Lowden Brook in Trenton. Tests showed that the discharge was lethal to fish.",
+      "outcome": "$100,000",
+      "sentenced": "2024-02-15"
+    },
+    "262": {
+      "summary": "The pulp and paper mill near The Pas released harmful wastewater into the Saskatchewan River.",
+      "outcome": "$1,000,000",
+      "sentenced": "2023-12-15"
+    },
+    "291": {
+      "summary": "Officers found machinery tracks in protected western chorus frog habitat in La Prairie. Investigators traced them to work involving metal beams.",
+      "outcome": "$25,000",
+      "sentenced": "2023-12-14"
+    },
+    "284": {
+      "summary": "Heavy machinery used for a swimming pool installation damaged western chorus frog habitat in Candiac. The sentencing text gives a $5,000 fine although the fine field says $0.",
+      "outcome": "$5,000",
+      "sentenced": "2023-11-23"
+    },
+    "282": {
+      "summary": "Heavy machinery used for a swimming pool installation damaged western chorus frog habitat in Candiac. A second registry entry covers the pool company.",
+      "outcome": "$5,000",
+      "sentenced": "2023-11-23"
+    },
+    "294": {
+      "summary": "A complaint led to an investigation into bank swallow nest destruction at a sand pit in Saint-Alphonse de Caplan.",
+      "outcome": "$30,000",
+      "sentenced": "2023-11-21"
+    },
+    "280": {
+      "summary": "Excavation at a sand pit in Sainte-Anne-des-Monts damaged bank swallow nests. The sentencing account describes a 2024 plea while the registry fields show a 2023 court decision.",
+      "outcome": "$12,500",
+      "sentenced": "2024-07-04"
+    },
+    "254": {
+      "summary": "The Laval company continued selling automotive refinishing products above the limits for volatile organic compounds after a compliance order.",
+      "outcome": "$600,000",
+      "sentenced": "2023-11-06"
+    },
+    "312": {
+      "summary": "DNA tests found European eel in five containers declared as American eel. Importers needed permits for the protected species.",
+      "outcome": "$175,000",
+      "sentenced": "2023-10-03"
+    },
+    "260": {
+      "summary": "After a boiler failure at the Arvida plant, acidic cooling water reached the Saguenay River through a drain.",
+      "outcome": "$500,000",
+      "sentenced": "2023-09-25"
+    },
+    "252": {
+      "summary": "About 3,300 cubic metres of contaminated drainage water entered the Peace River at the Site C project near Fort St. John.",
+      "outcome": "$1,100,000",
+      "sentenced": "2023-07-31"
+    },
+    "296": {
+      "summary": "Machinery disturbed protected western chorus frog habitat in Longueuil. A resident had reported soil and gravel dumping.",
+      "outcome": "$5,000",
+      "sentenced": "2023-06-29"
+    },
+    "250": {
+      "summary": "Work at the Sorel-Tracy complex led to a caustic soda spill. The case resulted in two counts.",
+      "outcome": "$600,000",
+      "sentenced": "2023-06-15"
+    },
+    "249": {
+      "summary": "At an Enterprise car rental site in Dorval, a delivery went into the wrong pipe. About 15,000 litres of gasoline entered storm drains and fuel reached Ruisseau Bouchard.",
+      "outcome": "$1,000,000",
+      "sentenced": "2023-04-04"
+    },
+    "259": {
+      "summary": "The Richmond case involved ammonia from a fishing vessel, transport safety requirements and a discharge into fish habitat.",
+      "outcome": "$755,000",
+      "sentenced": "2023-03-29"
+    },
+    "257": {
+      "summary": "Concrete leachate entered groundwater that flowed into Larson Creek in West Vancouver.",
+      "outcome": "$1,000,000",
+      "sentenced": "2023-03-17"
+    },
+    "244": {
+      "summary": "The Trail smelter case involved discharges into the Columbia River. The amount includes provincial and federal components.",
+      "outcome": "$2,200,000",
+      "sentenced": "2023-01-10"
+    },
+    "243": {
+      "summary": "Drilling work affected two BC streams. The order allocated $1 million to the Cape Horn Creek incident in Coquitlam and $1.8 million to Quibble Creek in Surrey.",
+      "outcome": "$2,800,000",
+      "sentenced": "2022-12-06"
+    },
+    "292": {
+      "summary": "Officers found dirty snow and debris inside an area set aside to protect the western chorus frog in La Prairie.",
+      "outcome": "$40,000",
+      "sentenced": "2022-11-24"
+    },
+    "242": {
+      "summary": "Follow-up inspections in Shawinigan identified storage problems involving PCBs at a company that handles capacitors and ballasts.",
+      "outcome": "$15,000",
+      "sentenced": "2022-10-21"
+    },
+    "290": {
+      "summary": "Hydro-Québec replaced power poles in protected western chorus frog habitat in La Prairie without the required permits.",
+      "outcome": "$40,000",
+      "sentenced": "2022-10-13"
+    },
+    "258": {
+      "summary": "A diesel spill at the Snap Lake diamond mine in the Northwest Territories led to a storage tank case.",
+      "outcome": "$350,000",
+      "sentenced": "2022-07-25"
+    },
+    "247": {
+      "summary": "At the Tufts Cove generating station in Dartmouth, a harmful substance entered fish habitat. The court directed the penalty to the Environmental Damages Fund.",
+      "outcome": "$175,000",
+      "sentenced": "2022-06-23",
+      "alias": "Halifax Tufts Cove"
+    },
+    "253": {
+      "summary": "Diesel overflowed from a high school tank in Rankin Inlet. Fuel entered a drain and reached Hudson Bay.",
+      "outcome": "$100,000",
+      "sentenced": "2022-04-14"
+    },
+    "263": {
+      "summary": "The Bucko Lake mine case near Wabowden involved radium-226 in discharge water above the monthly limit and rules for sampling.",
+      "outcome": "$200,000",
+      "sentenced": "2022-04-11"
+    },
+    "240": {
+      "summary": "Inspectors traced wastewater harmful to fish to an Abbotsford mushroom farm. The court directed the fine to the Environmental Damages Fund.",
+      "outcome": "$385,000",
+      "sentenced": "2022-04-04"
+    },
+    "237": {
+      "summary": "After a liquid manure spill in Irishtown, officers found dead brook trout. Tests showed ammonia levels lethal to fish.",
+      "outcome": "$50,000",
+      "sentenced": "2022-03-23"
+    },
+    "246": {
+      "summary": "The Touquoy gold mine near Moose River Gold Mines missed required sampling after an unauthorized discharge. The sample would have tested short-term toxicity.",
+      "outcome": "$125,000",
+      "sentenced": "2022-02-11"
+    },
+    "303": {
+      "summary": "The company imported oceanic whitetip shark fins without a permit. The court also ordered forfeiture of 20,196 fins.",
+      "outcome": "$75,000",
+      "sentenced": "2022-01-17"
+    }
+  },
+  "stories": {
+    "322": {
+      "slug": "rosewood-billiards",
+      "title": "Why did wildlife officers inspect billiard table legs?",
+      "paragraphs": [
+        "Border officers intercepted the shipment in Mississauga. A laboratory examined 20 wood samples and identified rosewood. The international wildlife trade treaty known as CITES also protects plants, including the wood used here.",
+        "According to the registry, each leg weighed more than 10 kg and the shipment did not qualify for a permit exemption. The court ordered the company to give up all 119 legs as well as pay the fine to the Environmental Damages Fund.",
+        "The case illustrates how the material in a finished product can bring a shipment under wildlife trade rules. The registry also contains cases involving imported eel and shark fins."
+      ],
+      "related": {
+        "lawText": "Wild Animal and Plant Protection"
+      },
+      "action": "Explore other wildlife and plant imports"
+    },
+    "319": {
+      "slug": "eyeliner",
+      "title": "How did an eyeliner label lead to a $750,000 fine?",
+      "paragraphs": [
+        "During a routine inspection in May 2023, officers read the ingredients on eyeliner that the company sold. They recognized a substance in the PFAS family. Its use in cosmetics triggered a requirement to notify the federal government in advance so it could assess possible risks.",
+        "Officers issued a compliance order in June 2023. The registry describes two failures, the missing advance notice and the failure to follow that order. In January 2026 the court directed the fine to the Environmental Damages Fund and required the company to notify shareholders.",
+        "The conviction alone cannot tell you whether a particular product on sale today poses a risk. Another registry entry, for Groupe Marcelle, names the same ingredient in eye and lip pencils."
+      ],
+      "related": {
+        "q": "Perfluorononyl Dimethicone"
+      },
+      "action": "Compare the two cosmetics cases"
+    },
+    "247": {
+      "slug": "tufts-cove",
+      "title": "Why does the 2018 Tufts Cove incident appear under 2022?",
+      "paragraphs": [
+        "The registry describes an incident around August 2, 2018 at the generating station in Dartmouth. Its date filter follows the conviction. Nova Scotia Power entered a guilty plea and the registry gives June 16, 2022 as the conviction date.",
+        "Sentencing came a week later on June 23. The court directed the $175,000 penalty to the federal Environmental Damages Fund for one Fisheries Act offence. The order alone cannot tell us when the company paid.",
+        "This distinction matters when comparing years. A conviction can enter the five-year selection even when the underlying incident happened earlier. Open the Nova Scotia entries to compare the dates in the Trenton and Touquoy cases."
+      ],
+      "related": {
+        "province": "Nova Scotia"
+      },
+      "action": "Compare Nova Scotia entries"
+    }
+  }
+}

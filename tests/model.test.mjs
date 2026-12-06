@@ -28,3 +28,22 @@ test("classify window exits, absences, newly present records, and altered fields
   assert.deepEqual(out[1].fields,["offence location"]);
   assert.deepEqual(compareEditions([a],[a],"2021-03-01"),[]);
 });
+
+import {groups,withNotes,ordered,shortAct} from "../web/model.mjs";
+test("group counts include each record once per law and use conviction years",()=>{
+  const rows=[{...a,acts:["Law A","Law A","Law B"]},b];
+  assert.deepEqual(groups(rows,"act"),[["Law B",2],["Law A",1]]);
+  assert.deepEqual(groups(rows,"year"),[["2024",1],["2021",1]]);
+  assert.equal(shortAct("New statute"),"New statute");
+  assert.deepEqual(filterRows(rows,{year:"2021",result:b.result,ref:b.ref}),[b]);
+});
+test("reviewed summaries follow unchanged rows only and support search and numeric ordering",()=>{
+  const notes={"10":{summary:"An incident in Montréal",outcome:"$9,000"},"11":{summary:"A second entry",outcome:"$100,000"}};
+  const extra={...b,ref:"99"};
+  const rows=withNotes([a,b,extra],notes,[a,b]);
+  assert.deepEqual(filterRows(rows,{q:"Montreal"}),[rows[0]]);
+  assert.deepEqual(filterRows(rows,{name:"Montreal"}),[]);
+  assert.deepEqual(ordered(rows,"amount").map(r=>r.ref),["11","10","99"]);
+  assert.deepEqual(ordered(rows,"newest"),rows);
+  assert.equal(withNotes([{...a,result:"Revised"}],notes,[a])[0].note,undefined);
+});

@@ -1,13 +1,20 @@
 {
   "id": "enforcementledger",
   "title": "Enforcement Ledger",
-  "description": "Search dated snapshots of Canada’s federal environmental convictions registry by reported corporation, legislation, conviction date and offence province or territory.",
+  "description": "Explore federal environmental convictions by place, law or year. Read what happened, see what the court ordered and open the original registry entry.",
   "category": "explorers",
   "tags": [
     "Canada",
     "environment",
     "environmental law",
-    "corporate convictions"
+    "corporate convictions",
+    "environmental fines",
+    "Fisheries Act",
+    "pollution",
+    "wildlife trade",
+    "PFAS",
+    "Nova Scotia Power",
+    "court orders"
   ],
   "icon": "gavel",
   "url": "/enforcementledger/",
@@ -30,12 +37,30 @@
             "records"
           ],
           "unit": "in-window entries"
-        }
+        },
+        "precision": "minute"
       }
     ]
   },
   "result_directory": {
     "path": "results/",
-    "title": "Federal environmental registry lookup examples"
-  }
+    "title": "Federal environmental registry lookup examples",
+    "additional_paths": [
+      "editions/"
+    ]
+  },
+  "use_cases": [
+    {
+      "path": "results/rosewood-billiards/",
+      "title": "Why did wildlife officers inspect billiard table legs?"
+    },
+    {
+      "path": "results/eyeliner/",
+      "title": "How did an eyeliner label lead to a $750,000 fine?"
+    },
+    {
+      "path": "results/tufts-cove/",
+      "title": "Why does the 2018 Tufts Cove incident appear under 2022?"
+    }
+  ]
 }

@@ -18,7 +18,7 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 def metadata(root=ROOT):
     tool = json.loads((root / "tool.json").read_text(encoding="utf-8"))
     required = {"id", "title", "description", "category", "tags", "icon", "url", "source", "hosting", "access", "data_info"}
-    if not isinstance(tool, dict) or set(tool) != required | {"result_directory"}:
+    if not isinstance(tool, dict) or set(tool) != required | {"result_directory","use_cases"}:
         raise ValueError("tool.json has missing or unknown fields")
     if tool["result_directory"].get("path") != "results/" or not tool["result_directory"].get("title"):
         raise ValueError("Missing result directory")
@@ -130,6 +130,8 @@ def build(root=ROOT):
         scope = (f"Checked {current['checked_at']}. Showing {current['records']} workbook rows dated "
                  f"{current['start']} through {current['end']} out of {current['workbook_rows']} exported rows.")
         page = page.replace("<!-- edition-scope -->", escape(scope))
+        reviewed = json.loads((stage/"cases.json").read_text())["reviewed"]
+        page = page.replace("<!-- review-date -->", escape(reviewed))
         index.write_text(render_page(page, tool, "./"), encoding="utf-8")
         (stage / ".nojekyll").touch()
         if output.exists():
