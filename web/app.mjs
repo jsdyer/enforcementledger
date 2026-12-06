@@ -181,6 +181,16 @@ async function selectEdition(preset={}) {
     if (request===sequence) el("comparison").textContent="The preceding capture could not be loaded for comparison.";
   }
 }
+// Only save a search in the address bar when following a ledger filter link.
+// Back then restores the previous chart, filters, sort and page in one step.
+document.addEventListener("click",event=>{
+  const a=event.target.closest("a");
+  if(!records || !a || !a.getAttribute("href")?.startsWith("?edition=") ||
+     event.defaultPrevented || event.button!==0 || event.ctrlKey || event.metaKey ||
+     event.shiftKey || event.altKey || el("share").hidden)return;
+  const anchor=a.closest("#browse")?"browse":a.closest("#matches")?"matches":"lookup";
+  window.history.replaceState(null,"",url(options(),anchor,page));
+});
 form.addEventListener("submit",event=>{event.preventDefault();search();jump("matches")});
 form.addEventListener("input",event=>{
   if(event.target===edition)return;
