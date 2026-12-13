@@ -18,6 +18,7 @@ class Quiet(SimpleHTTPRequestHandler):
 
 
 def main():
+    expect.set_options(timeout=30000)
     out=ROOT/"browser-checks"
     out.mkdir(exist_ok=True)
     latest=json.loads((ROOT/"web/data/status.json").read_text())
@@ -125,6 +126,45 @@ def main():
                 nojs.goto(base+"results/fisheries-act-2024/")
                 expect(nojs.locator("table tbody tr")).to_have_count(len(example))
                 assert nojs.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                # The top switch keeps federal conviction counts separate from Ontario records.
+                page.set_viewport_size({"width":1200,"height":900})
+                page.goto(base)
+                page.locator("#facilities-link").click()
+                expect(page.locator("#site-title")).to_contain_text("Toronto")
+                expect(page.locator("#federal")).not_to_be_visible()
+                page.locator("#measure").select_option("rating")
+                expect(page.locator("#site-chart button").first).to_contain_text("85.21%")
+                page.locator("#site-summary button[data-kind=order]").click()
+                page.locator("#site-chart button").first.click()
+                expect(page.locator("#site-events article")).to_have_count(2)
+                assert "period=2016" in page.url
+                page.reload()
+                expect(page.locator("#site-events article")).to_have_count(2)
+                page.locator("#site-search").fill("220001682")
+                expect(page.locator("#site-title")).to_contain_text("Cardiff")
+                assert "search=" not in page.url
+                page.locator("#site-search").fill("nonexistent-system-zz")
+                expect(page.locator("#site-details")).not_to_be_visible()
+                page.locator("#collection").select_option("reports")
+                expect(page.locator("#site-title")).to_contain_text("Dundas")
+                page.screenshot(path=str(out/"facilities.png"))
+                page.set_viewport_size({"width":360,"height":800})
+                page.get_by_text("Kearney Mine",exact=True).first.click()
+                expect(page.locator("#event-heading")).to_contain_text("317")
+                page.locator("#more-events").click()
+                expect(page.locator("#site-events article")).to_have_count(20)
+                assert page.locator("#site-events article a").first.get_attribute("href").startswith("https://files.ontario.ca/")
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                page.locator("#site-search").fill("Shelburne")
+                page.locator("#site-stream").select_option("municipal")
+                expect(page.locator("#site-title")).to_contain_text("Shelburne")
+                page.locator("#site-heading").scroll_into_view_if_needed()
+                page.screenshot(path=str(out/"facilities-mobile.png"))
+                page.goto(base+"?view=facilities&site=unknown")
+                expect(page.locator("#site option").first).to_contain_text("unavailable")
+                expect(page.locator("#site-details")).not_to_be_visible()
+                page.locator("#federal-link").click()
+                expect(page.locator("#status")).to_contain_text(f"{latest['records']} matching")
                 assert not errors,errors
                 b.close()
         finally:

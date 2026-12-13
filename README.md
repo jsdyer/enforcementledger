@@ -4,7 +4,19 @@
 
 <!-- coolcode:guide -->
 Try “western chorus frog” to find cases involving a pool installation, an advertising sign and power poles. Choose a bar to narrow the list by location, law, conviction year or court result. Open a federal record for the full sentence. The largest orders view ranks individual entries with reviewed amounts. Several entries can describe the same incident.
+
+Choose [Ontario facility histories](https://coolcode.ca/enforcementledger/?view=facilities) to follow a system or site. Select a year to inspect the dated source rows. [Toronto](https://coolcode.ca/enforcementledger/?view=facilities&collection=water&site=260090363&metric=rating) illustrates how the final inspection rating changed. [Kearney Mine](https://coolcode.ca/enforcementledger/?view=facilities&collection=reports&site=435b82b43616f0) illustrates why one ministry action may appear in many reports.
 <!-- /coolcode:guide -->
+
+## Ontario sources and dates
+
+The separate Ontario tab loads only the selected collection from this site. Search words stay in the browser. A share link includes the public site identifier, record type, metric and period. Following a source link requests the original ZIP or CSV directly from Ontario.
+
+- [Drinking Water Quality and Enforcement](https://data.ontario.ca/en/dataset/drinking-water-quality-and-enforcement) includes 11,202 inspection rows and 101 order rows for 4,717 distinct system IDs, fiscal years 2016–17 to 2024–25. The ID links earlier system names. Inspection dates reflect file closure, which can follow the fiscal year. Order dates reflect issue. Inspection and order rows remain separate, without assuming a causal link. Ratings are percentages, displaying the lowest published numeric rating when a year contains more than one. A blank deficiency count remains missing. A rating is about inspection results and cannot establish current water quality.
+- [Environmental Compliance Reports](https://data.ontario.ca/en/dataset/environmental-compliance-reports) includes 1,568 air, 2,192 industrial sewage and 4,475 municipal/private sewage rows for 2017–2024. Earlier annual tables lack a comparable site name. The 1,508 groups use the first 14 SHA-256 hex characters of the site name, address and municipality joined by vertical bars after collapsing whitespace and case-folding. Spelling changes can split histories, and a site may change operators. Dischargers supply much of this information. Each row can include multiple exceedances or repeat a published ministry action. Counts measure rows, never unique actions, inspections or convictions.
+
+Each collection uses the original annual file’s reporting period. An empty year cannot establish that nothing happened. Each event identifies the source file and row (one-based with header), and the downloadable source file SHA-256 is recorded in the JSON. These fixed historical editions were compiled December 13, 2026 independently of the weekly federal collector. Contains information licensed under the [Open Government Licence – Ontario](https://www.ontario.ca/page/open-government-licence-ontario). CoolCode adapted this information independently. Ontario does not endorse this tool.
+
 
 ## Federal sources and dates
 
@@ -29,6 +41,8 @@ The workbook has no federal reference field. The collector reconciles each in-wi
 The edition comparison uses federal references. A recorded date can leave the later snapshot’s five-year range. A newer capture can also omit a reference whose former date is still in range. Neither observation alone documents why the federal publication changed. A reference present in both can have amended published fields. Every entry links directly to the source for context. The initial capture is an observation baseline, and earlier registry states cannot be reconstructed from it.
 
 ## Expand or customize
+
+For a fresh build of the Ontario editions, install `python -m pip install -r scripts/refresh-requirements.txt` and run `python scripts/facilities.py "$(mktemp -d)"`. The script reads Ontario CKAN package metadata and the English ZIP and CSV files without credentials. Preserve a download directory to reproduce the same inputs. To extend the historical scope, increase `END` in `scripts/facilities.py` only once both collections have a full new edition. Check schema, coverage, hashes and revised totals in `tests/facility.test.mjs`, this guide and `tool.json`. Select shortcut IDs from `web/facilities/*.json` for `examples` in `web/facility-model.mjs`. Run the checks below, then publish the validated JSON and code together. Federal refreshes leave Ontario editions untouched.
 
 Select any edition, company, Act, province and dates directly in the lookup. The filters derive from the selected capture. The resulting link can be bookmarked to preserve the edition and filters. Network activity fetches public edition files. Search fields stay in the tab unless the visitor opens or shares a filtered link. Following a ledger filter link also saves the preceding search in browser history so Back restores the selection. Opening a bar or filtered link sends its URL to the site. Following a federal link opens the government site. The broad search includes case notes, aliases, reference numbers and laws. The advanced name field restricts matches to the reported name.
 

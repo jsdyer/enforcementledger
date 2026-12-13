@@ -205,7 +205,7 @@ for(const button of buttons)button.addEventListener("click",()=>{
   by=button.dataset.by;
   search(page);
 });
-try {
+if (initial.get("view")!=="facilities") try {
   [history,notes]=await Promise.all([read("editions.json"),fetch(new URL("cases.json",import.meta.url)).then(r=>r.json())]);
   originals=await loadRecords(history.find(row=>row.id===notes.edition).file);
   for(const row of history)edition.add(new Option(row.checked_at.replace("T"," ").replace("Z",""),row.id));

@@ -1,10 +1,44 @@
 <!doctype html><html lang="en-CA"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}">
-<title>Look up Canadian environmental convictions by corporation and law · CoolCode</title>
-<link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}</head>
+<title>Federal environmental convictions and Ontario facility histories · CoolCode</title>
+<link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><link rel="stylesheet" href="./facility.css"><script type="module" src="./facility.mjs"></script>{{VISIT_COUNTER}}</head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a>
 <header><a href="https://coolcode.ca/">← CoolCode.ca</a><nav><a href="./editions/">Edition archive</a><a href="./results/">Registry guide</a></nav></header>
 <main id="main"><h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p>{{COMMITMENTS}}
+<nav class="ledger-nav" aria-label="Choose records"><a href="./" id="federal-link" aria-current="page">Federal convictions</a><a href="?view=facilities" id="facilities-link">Ontario facility histories</a></nav>
+<div id="facilities" hidden>
+<section aria-labelledby="site-heading" class="site-search">
+<h2 id="site-heading">Follow one site through the years</h2>
+<div class="site-grid">
+<label>Ontario collection<select id="collection"><option value="water">Drinking water · inspections &amp; orders</option><option value="reports">Air &amp; sewage · exceedance reports</option></select></label>
+<label>Find sites with<select id="site-stream"></select></label>
+<label><span id="search-label">Find a drinking water system</span><input id="site-search" type="search" maxlength="120" placeholder="Name or system number"></label>
+</div>
+<div id="site-examples" class="pills"></div>
+<label for="site" id="site-matches" role="status">Loading Ontario records…</label>
+<select id="site"></select>
+<p class="hint">Search stays in this tab. Share a selected site with the link below. Each collection uses its own records and reporting periods.</p>
+</section>
+<section id="site-details" hidden>
+<div class="heading"><h2 id="site-title"></h2><a id="site-link">Link to this view</a></div>
+<p id="site-meta"></p>
+<div id="site-summary"></div>
+<div class="heading"><h3 id="series-heading"></h3><label>Show <select id="measure"></select></label></div>
+<div id="site-chart" role="group" aria-labelledby="series-heading"></div>
+<p class="hint" id="chart-guide"></p>
+<div class="heading record-tools"><h3 id="event-heading" role="status"></h3><button type="button" id="all-periods" class="secondary">Show all years</button></div>
+<div id="site-events"></div>
+<button type="button" id="more-events" class="secondary" hidden>Show more records</button>
+</section>
+<section id="site-methods">
+<h2>How to read these histories</h2>
+<p>These Ontario editions are historical. A gap means we found no row for that site in the included files. Records alone cannot establish present compliance, safety or conditions elsewhere. We keep Ontario histories separate from federal convictions.</p>
+<p><a href="https://data.ontario.ca/en/dataset/drinking-water-quality-and-enforcement">Drinking Water Quality and Enforcement</a> covers inspection and order files for April–March fiscal years. We link by drinking water system number. An inspection file can close after the reporting year. An inspection alone establishes no violation. An order can appear independently of an inspection, and its status reflects the edition shown.</p>
+<p><a href="https://data.ontario.ca/en/dataset/environmental-compliance-reports">Environmental Compliance Reports</a> record reported exceedances of air and wastewater limits. Most information comes from dischargers. A row may cover many exceedances. Facility and ministry actions can repeat across rows. These counts cannot tell us how many inspections, distinct incidents or court cases occurred. We group by site name, address and municipality, ignoring case and extra spaces. Spelling or address changes can split a history.</p>
+<p>Contains information licensed under the <a href="https://www.ontario.ca/page/open-government-licence-ontario">Open Government Licence – Ontario</a>. Adapted by CoolCode from English annual files. Ontario does not endorse this tool. Source row numbers count the header as row one.</p>
+</section>
+</div>
+<div id="federal">
 <section id="lookup" aria-labelledby="find">
 <h2 id="find">What happened?</h2>
 <form id="filters">
@@ -41,4 +75,5 @@
 <p>Each entry links to the federal record. The offence location can differ from the corporation’s head office. An empty search means the selected edition and filters had no matching row. Warnings, tickets and other enforcement measures fall outside this registry.</p>
 <p><a href="./results/fisheries-act-2024/">Read the 2024 Fisheries Act example</a> · <a href="./results/">Read the case guides and browse by location</a> · <a href="./editions/">Download dated editions</a></p>
 <p><a href="https://www.canada.ca/en/environment-climate-change/services/environmental-enforcement/important-information.html">Federal registry scope</a> · <a href="https://environmental-protection.canada.ca/offenders-registry/Home/Export">Federal workbook (Excel)</a></p></section>
+</div>
 <!-- common-use-links --></main><footer><a href="{{SOURCE_URL}}">Source and methods</a> · {{ISSUE_LINK}}</footer></body></html>
