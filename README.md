@@ -5,8 +5,10 @@
 <!-- coolcode:guide -->
 Try “western chorus frog” to find cases involving a pool installation, an advertising sign and power poles. Choose a bar to narrow the list by location, law, conviction year or court result. Open a federal record for the full sentence. The largest orders view ranks individual entries with reviewed amounts. Several entries can describe the same incident.
 
-Choose [Ontario facility histories](https://coolcode.ca/enforcementledger/?view=facilities) to follow a system or site. Select a year to inspect the dated source rows. [Toronto](https://coolcode.ca/enforcementledger/?view=facilities&collection=water&site=260090363&metric=rating) illustrates how the final inspection rating changed. [Kearney Mine](https://coolcode.ca/enforcementledger/?view=facilities&collection=reports&site=435b82b43616f0) illustrates why one ministry action may appear in many reports.
+Choose Ontario facility histories to follow a system or site. Select a year to inspect the dated source rows. Toronto illustrates how the final inspection rating changed. Kearney Mine illustrates why one ministry action may appear in many reports.
 <!-- /coolcode:guide -->
+
+[Ontario facility histories](https://coolcode.ca/enforcementledger/?view=facilities) · [Toronto](https://coolcode.ca/enforcementledger/?view=facilities&collection=water&site=260090363&metric=rating) · [Kearney Mine](https://coolcode.ca/enforcementledger/?view=facilities&collection=reports&site=435b82b43616f0)
 
 ## Ontario sources and dates
 
