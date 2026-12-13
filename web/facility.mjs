@@ -1,4 +1,4 @@
-import {kinds, examples, period, directory, findSites, series, matchingEvents, viewLink} from "./facility-model.mjs";
+import {kinds, examples, period, directory, findSites, series, matchingEvents, viewLink, similarLabels} from "./facility-model.mjs";
 
 const $ = id=>document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -105,6 +105,23 @@ function selectSite(preset=new URLSearchParams()) {
   $("site-title").textContent=item.name;
   $("site-meta").textContent=water?["Ontario",item.place,"Drinking water system "+site.value].filter(Boolean).join(" · "):
     [item.address,item.place,"Ontario"].join(" · ");
+  const related=$("related-sites");
+  const neighbours=water?[]:similarLabels(index,site.value);
+  related.hidden=!neighbours.length;
+  related.replaceChildren();
+  if(neighbours.length) {
+    const list=node("ul");
+    for(const {id,site:other} of neighbours) {
+      const years=other.records.map(r=>r.year);
+      const first=Math.min(...years), last=Math.max(...years);
+      const span=first===last?String(first):first+"–"+last;
+      const li=node("li");
+      li.append(link([span,other.name,other.address].join(" · "),viewLink(collection.value,id)));
+      list.append(li);
+    }
+    related.append(node("strong","Similar listings in the same municipality"),
+      node("p","Compare the addresses before drawing conclusions. Each listing has a separate history.","hint"),list);
+  }
   const summary=$("site-summary");
   summary.replaceChildren();
   const years=new Set(rows.map(r=>r.year)).size;

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {directory,examples,findSites,matchingEvents,period,series,viewLink} from "../web/facility-model.mjs";
+import {directory,examples,findSites,matchingEvents,period,series,viewLink,similarLabels} from "../web/facility-model.mjs";
 
 function get(name) {
   return JSON.parse(readFileSync(new URL("../web/facilities/"+name+".json",import.meta.url)));
@@ -48,6 +48,7 @@ test("one row can describe many exceedances, and matching names do not merge sit
   const index=directory(sites);
   const matches=findSites(index,"Dundas Carmeuse","air");
   assert.ok(matches.length>=2);
+  assert.ok(similarLabels(index,"d6867c1b622bcf").some(r=>r.id==="f7259628b007a2"));
   const rows=sites["435b82b43616f0"].records;
   assert.equal(series(rows,2017,2024,"industrial").reduce((n,p)=>n+p.value,0),317);
   assert.ok(Object.values(sites).some(s=>s.records.some(r=>r.count>1)));

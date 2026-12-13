@@ -52,3 +52,11 @@ export function viewLink(collection,site,metric="records",year=null,stream="") {
   if(stream)params.set("stream",stream);
   return "?"+params;
 }
+
+// Display textual neighbours as their own links without combining the histories.
+export function similarLabels(index,id) {
+  const current=index.find(item=>item.id===id)?.site;
+  if(!current?.place)return [];
+  const name=normalize(current.name), place=normalize(current.place);
+  return index.filter(r=>r.id!==id && normalize(r.site.place)===place && normalize(r.site.name)===name);
+}

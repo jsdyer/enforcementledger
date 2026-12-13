@@ -22,7 +22,10 @@
 [data-kind=municipal]{--accent:var(--gold)}
 [data-kind=records]{--accent:#395067}
 #site-details label{display:flex;align-items:center;gap:.5rem;max-width:100%}
-#measure{font-weight:400}
+#measure{font-weight:400;width:auto;max-width:100%}
+#site-details label{flex-wrap:wrap;overflow-wrap:normal}
+#related-sites{margin:-.25rem 0 1rem}
+#related-sites li{margin:.2rem 0}
 #site-chart{display:grid;grid-template-columns:repeat(var(--periods),minmax(0,1fr));gap:clamp(2px,.5vw,.4rem);margin:.6rem 0}
 .site-bar{display:grid;grid-template-rows:auto 8.5rem auto;justify-items:center;gap:.35rem;padding:.4rem 0;font-variant-numeric:tabular-nums;background:var(--card);color:var(--ink);border:1px solid #ddd9cc;font-size:clamp(.8rem,1.45vw,1rem)}
 .site-bar[aria-pressed=true]{outline:2px solid var(--maroon);background:#faede0}
