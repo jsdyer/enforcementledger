@@ -1,11 +1,55 @@
 <!doctype html><html lang="en-CA"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}">
-<title>Federal environmental convictions and Ontario facility histories · CoolCode</title>
-<link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><link rel="stylesheet" href="./facility.css"><script type="module" src="./facility.mjs"></script>{{VISIT_COUNTER}}</head>
+<title>Federal environmental convictions and Ontario facility histories and water tests · CoolCode</title>
+<link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><link rel="stylesheet" href="./facility.css"><script type="module" src="./facility.mjs"></script><link rel="stylesheet" href="./lab.css"><script type="module" src="./lab.mjs"></script>{{VISIT_COUNTER}}</head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a>
 <header><a href="https://coolcode.ca/">← CoolCode.ca</a><nav><a href="./editions/">Edition archive</a><a href="./results/">Registry guide</a></nav></header>
 <main id="main"><h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p>{{COMMITMENTS}}
-<nav class="ledger-nav" aria-label="Choose records"><a href="./" id="federal-link" aria-current="page">Federal convictions</a><a href="?view=facilities" id="facilities-link">Ontario facility histories</a></nav>
+<nav class="ledger-nav" aria-label="Choose records"><a href="./" id="federal-link" aria-current="page">Federal convictions</a><a href="?view=facilities" id="facilities-link">Ontario facility histories</a><a href="?view=tap" id="tap-link">Tap Water Lab</a></nav>
+<div id="lab" hidden>
+<section class="lab-search" aria-labelledby="lab-heading">
+<h2 id="lab-heading">Tap Water Lab</h2>
+<p>What did an Ontario water system report? Follow one substance through past tests, then check the inspection history.</p>
+<p class="lab-warning">These samples cannot tell you whether your tap water is safe today. For current advice, contact your supplier or <a href="https://www.ontario.ca/page/public-health-unit-locations">local public health unit</a>. <a href="https://coolcode.ca/waternotice/">Water Notice</a> lists advisories in other regions.</p>
+<div id="lab-picker" hidden>
+<div class="lab-select">
+<label>Find a system<input type="search" autocomplete="off" id="lab-query" placeholder="Name, place or system number" maxlength="140"></label>
+<label><span id="lab-matches" role="status">Ontario water systems</span><select id="lab-site"></select></label>
+</div>
+<div class="pills" id="lab-examples">Examples</div>
+</div>
+<p id="lab-status" role="status">Loading the Ontario test directory…</p>
+</section>
+<section id="lab-series" hidden>
+<div class="heading"><h2 id="lab-name"></h2><a id="lab-inspections">Inspections &amp; orders →</a></div>
+<p class="hint" id="lab-id"></p>
+<div class="lab-filters">
+<label>Substance<select id="lab-test"></select></label>
+<label>Sample type<select id="lab-type"></select></label>
+<label>Location in file<select id="lab-point"></select></label>
+</div>
+<div id="lab-results"><p id="lab-definition"></p>
+<div class="heading"><h3 id="lab-range"></h3><a id="lab-link">Link to this view</a></div>
+<p id="lab-caption" class="hint"></p>
+<div id="lab-chart" role="group" aria-labelledby="lab-range" aria-describedby="lab-caption"></div>
+<p class="hint">Each year runs from April to March. Select a year to see the original results below. A gap means no matching rows in this collection.</p>
+<div class="heading"><h3 id="lab-period" role="status" tabindex="-1"></h3><button id="lab-export" type="button" class="secondary">Download series CSV</button></div>
+<p id="lab-breakdown"></p>
+<button class="secondary" id="lab-flags" type="button" aria-pressed="false" hidden>Show only reported exceedances</button>
+<div id="lab-entries"></div>
+<button id="lab-more" type="button" class="secondary" hidden>Show more tests</button></div>
+</section>
+<section>
+<h2>What the records mean</h2>
+<p id="lab-scope"></p>
+<p>Only treated water and distribution samples with the same system number as an Ontario inspection or order appear here. This selection excludes raw water and separate plumbing tests. A system, sampling location or testing programme can change over time. The location filter uses the published wording, which can vary by year. A test alone does not imply a violation.</p>
+<details><summary>Values, qualifiers and historical limits</summary>
+<p>One milligram (mg) is 1,000 micrograms (µg). The worksheet uses UG/L for µg/L. We show the historical parameter limit in the result’s units, with the source text in brackets when converted. “None listed” means the worksheet supplies no limit in that row.</p>
+<p>A less-than code such as &lt;MDL or &lt;RDL marks a bound. The exact amount is unknown. Qualified results and missing values stay out of the ranges. We preserve other laboratory codes without guessing what they mean. A less-than result refers to the laboratory’s reporting or detection threshold, which can differ from the historical parameter limit. Exceedance labels come directly from the source.</p>
+<p>We keep distinct result IDs even on the same date. In 2022–23 the main and supplementary sheets repeat some microcystin results. We count those IDs once, using the main sheet’s location label. The CSV covers every year for the selected substance, type and location.</p></details>
+<p>Contains information from the Ontario Ministry of the Environment, Conservation and Parks under the <a href="https://www.ontario.ca/page/open-government-licence-ontario">Open Government Licence – Ontario</a>. <a href="https://data.ontario.ca/en/dataset/drinking-water-quality-and-enforcement">Drinking Water Quality and Enforcement</a> · <a href="./lab/index.json">Workbook counts and checksums</a></p>
+</section>
+</div>
 <div id="facilities" hidden>
 <section aria-labelledby="site-heading" class="site-search">
 <h2 id="site-heading">Follow one site through the years</h2>
@@ -21,7 +65,7 @@
 </section>
 <section id="site-details" hidden>
 <div class="heading"><h2 id="site-title"></h2><a id="site-link">Link to this view</a></div>
-<p id="site-meta"></p>
+<p id="site-meta"></p><a id="site-tests" hidden>Look for tests from this system in Tap Water Lab →</a>
 <div id="related-sites" hidden></div>
 <div id="site-summary"></div>
 <div class="heading"><h3 id="series-heading"></h3><label>Show <select id="measure"></select></label></div>

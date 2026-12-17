@@ -165,11 +165,68 @@ def main():
                 expect(page.locator("#site-details")).not_to_be_visible()
                 page.locator("#federal-link").click()
                 expect(page.locator("#status")).to_contain_text(f"{latest['records']} matching")
+                page.set_viewport_size({"width":1200,"height":900})
+                page.locator("#tap-link").click()
+                expect(page.locator("#lab-period")).to_contain_text("128 tests")
+                expect(page.locator("#lab-scope")).to_contain_text("206,776")
+                expect(page.locator("#lab-name")).to_contain_text("Toronto")
+                expect(page.locator("#lab-chart button")).to_have_count(9)
+                expect(page.locator("#lab-entries strong").first).to_contain_text("Below 0.05 µg/L")
+                expect(page.locator("#lab-entries article").first).to_contain_text("10 µg/L (.01 MG/L)")
+                page.locator("#lab-entries summary").first.click()
+                expect(page.locator("#lab-entries details").first).to_contain_text("25962029")
+                assert page.locator("#lab-entries details a").first.get_attribute("href").startswith("https://")
+                page.locator("#lab-more").click()
+                expect(page.locator("#lab-entries article")).to_have_count(24)
+                page.locator("#lab-heading").scroll_into_view_if_needed()
+                page.locator("#lab").screenshot(path=str(out/"tap.png"))
+                page.locator("#lab-chart button[data-year='2017']").click()
+                page.locator("#lab-flags").click()
+                assert "flagged=1" in page.url
+                page.reload()
+                expect(page.locator("#lab-entries article")).to_have_count(2)
+                expect(page.locator("#lab-entries")).to_contain_text("73.2 µg/L")
+                page.locator("#lab-chart button").first.click()
+                assert "period=2016" in page.url
+                page.reload()
+                expect(page.locator("#lab-period")).to_contain_text("2016–17")
+                with page.expect_download() as downloaded:
+                    page.locator("#lab-export").click()
+                assert len(Path(downloaded.value.path()).read_text().splitlines()) == 1062
+                page.locator("#lab-breakdown a").click()
+                expect(page.locator("#site-title")).to_contain_text("Toronto")
+                assert "period=2016" in page.url
+                page.locator("#site-tests").click()
+                expect(page.locator("#lab-period")).to_contain_text("128 tests")
+                page.set_viewport_size({"width":320,"height":760})
+                page.locator("#lab-query").fill("unmatched search")
+                expect(page.locator("#lab-series")).not_to_be_visible()
+                page.locator("#lab-query").fill("pelee west")
+                page.locator("#lab-site").select_option("220008177")
+                expect(page.locator("#lab-name")).to_contain_text("Pelee")
+                page.locator("#lab-test").select_option("8")
+                expect(page.locator("#lab-range")).to_contain_text("Microcystin")
+                assert "pelee" not in page.url
+                assert "site=220008177" in page.url and "test=microcystin" in page.url
+                page.locator("#lab-point").select_option(index=1)
+                assert "point=" in page.url
+                page.reload()
+                expect(page.locator("#lab-point")).not_to_have_value("")
+                assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+                page.evaluate("window.scrollTo(0,0)")
+                page.screenshot(path=str(out/"tap-mobile.png"))
+                page.goto(base+"?view=tap&site=000000000")
+                expect(page.locator("#lab-status")).to_contain_text("no matching tests")
+                expect(page.locator("#lab-series")).not_to_be_visible()
+                page.goto(base+"?view=tap&site=260090363&test=unavailable")
+                expect(page.locator("#lab-status")).to_contain_text("series is unavailable")
+                expect(page.locator("#lab-results")).not_to_be_visible()
+                assert "unavailable" in page.url
                 assert not errors,errors
                 b.close()
         finally:
             server.shutdown()
-    print("Browser checks passed for latest and dated editions, company, share, empty/invalid dates, mobile and no-JavaScript records.")
+    print("Browser checks passed for latest and dated editions, company, share, empty/invalid dates, mobile, no-JavaScript records and Ontario water tests.")
 
 
 if __name__=="__main__":

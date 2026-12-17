@@ -1,0 +1,14 @@
+{
+  "types": ["DISTRIBUTED DRINKING WATER", "TREATED SURFACE WATER", "TREATED GROUND WATER"],
+  "parameters": [
+    ["Lead", "UG/L", "A metal. These samples describe the system at the listed points, not the plumbing inside any particular home."],
+    ["Nitrate + Nitrite (as nitrogen)", "MG/L", "The combined concentration of two nitrogen compounds, expressed as the mass of nitrogen. Separate nitrate tests are excluded."],
+    ["Fluoride", "MG/L", "The fluoride ion measured in a sample. A result alone cannot distinguish naturally occurring fluoride from added fluoride."],
+    ["Arsenic", "UG/L", "An element that can occur naturally in groundwater. The historical limit can vary by year."],
+    ["Barium", "UG/L", "A metal that occurs in minerals. This result describes the sample and does not identify its source."],
+    ["Boron", "UG/L", "An element found in minerals. The value represents the amount of boron per litre."],
+    ["Mercury", "UG/L", "A metal. This series covers records labelled Mercury, without inferring the chemical form."],
+    ["Benzene", "UG/L", "A volatile organic compound. Historical limits can change between editions."],
+    ["Microcystin", "UG/L", "A toxin associated with cyanobacteria. This series excludes samples of raw water. The workbooks may omit a limit."]
+  ]
+}

@@ -6,6 +6,7 @@
 Try “western chorus frog” to find cases involving a pool installation, an advertising sign and power poles. Choose a bar to narrow the list by location, law, conviction year or court result. Open a federal record for the full sentence. The largest orders view ranks individual entries with reviewed amounts. Several entries can describe the same incident.
 
 Choose Ontario facility histories to follow a system or site. Select a year to inspect the dated source rows. Toronto illustrates how the final inspection rating changed. Kearney Mine illustrates why one ministry action may appear in many reports.
+In Tap Water Lab, choose a system and substance. Select a year to see individual results, historical limits and the source rows. The inspection link carries the same system number. Historical samples cannot establish tap safety today.
 <!-- /coolcode:guide -->
 
 [Ontario facility histories](https://coolcode.ca/enforcementledger/?view=facilities) · [Toronto](https://coolcode.ca/enforcementledger/?view=facilities&collection=water&site=260090363&metric=rating) · [Kearney Mine](https://coolcode.ca/enforcementledger/?view=facilities&collection=reports&site=435b82b43616f0)
@@ -19,6 +20,20 @@ The separate Ontario tab loads only the selected collection from this site. Sear
 
 Each collection uses the original annual file’s reporting period. An empty year cannot establish that nothing happened. Each event identifies the source file and row (one-based with header), and the downloadable source file SHA-256 is recorded in the JSON. These fixed historical editions were compiled December 13, 2026 independently of the weekly federal collector. Contains information licensed under the [Open Government Licence – Ontario](https://www.ontario.ca/page/open-government-licence-ontario). CoolCode adapted this information independently. Ontario does not endorse this tool.
 
+
+## Tap Water Lab
+
+[Open Toronto’s lead series](https://coolcode.ca/enforcementledger/?view=tap&site=260090363&test=lead&type=distributed-drinking-water&period=2017) and select **Show only reported exceedances** to see the two 2017–18 records flagged by Ontario. Open the source details for the DWIS result number, worksheet, row and original ZIP. The year link opens inspections and orders for that same drinking water system. A shared link includes only public choices. Search text stays in the tab.
+
+We checked the nine Ontario drinking-water archives on December 17, 2026. This fixed selection covers April 2016 to March 2025. We read 6,064,177 data rows across 18 regular and supplemental workbooks and retained 206,776 distinct results for 2,513 systems.
+
+- Match the exact **DWS #** in the inspection and order index. A name, row number or location label is never the join key. Show the latest facility label alongside the test sheet’s original system name in the source details.
+- Select nine named substances in their published units. Keep treated groundwater, treated surface water and distribution samples separate. Exclude raw water, plumbing, systems without a matching history and other analytes, including separate nitrate and Microcystin LR tests.
+- Preserve the calendar sample date, lab qualifier, historical parameter limit and publisher’s exceedance flag. Each April–March range uses unqualified numbers for one substance and sample type. Select a location label to narrow the series further. Labels can change. A less-than threshold is not a measured concentration. Missing values stay blank. A missing historical limit says nothing about the rules then in force.
+- The 2022–23 supplementary microcystin sheet repeats 2,111 selected **DWIS Result Record IDs** in the main sheet. Require agreement on system number, sample date, type, parameter, unit, value, limit, qualifier and flag. Keep the main sheet’s name and location, which can differ in wording. Other duplicates and conflicts fail the import.
+- The [manifest](https://coolcode.ca/enforcementledger/lab/index.json) records source links, archive checksums and row counts for each exclusion. The two-digit data filenames use the last two digits of the DWS number for efficient page loads. The full identifier selects the system within each file. The CSV retains source units and all years of the selected series, even when viewing one year’s flagged records.
+
+These historical records cannot establish safety or current compliance. For current instructions, check with your supplier or [Ontario public health unit](https://www.ontario.ca/page/public-health-unit-locations). [Water Notice](https://coolcode.ca/waternotice/) covers other regions.
 
 ## Federal sources and dates
 
@@ -45,6 +60,10 @@ The edition comparison uses federal references. A recorded date can leave the la
 ## Expand or customize
 
 For a fresh build of the Ontario editions, install `python -m pip install -r scripts/refresh-requirements.txt` and run `python scripts/facilities.py "$(mktemp -d)"`. The script reads Ontario CKAN package metadata and the English ZIP and CSV files without credentials. Preserve a download directory to reproduce the same inputs. To extend the historical scope, increase `END` in `scripts/facilities.py` only once both collections have a full new edition. Check schema, coverage, hashes and revised totals in `tests/facility.test.mjs`, this guide and `tool.json`. Select shortcut IDs from `web/facilities/*.json` for `examples` in `web/facility-model.mjs`. Run the checks below, then publish the validated JSON and code together. Federal refreshes leave Ontario editions untouched.
+
+For the tests tab, run `python scripts/lab.py /path/to/empty-cache --jobs 3` after the Ontario histories are ready. Omit `--jobs` for one worker. Reuse the resulting year-named ZIPs for offline checks. The importer verifies each ZIP against the inspection archive, validates the entire staged collection and then writes `web/lab/`. A changed source requires a review of both collections. No API key is needed.
+
+To expand it, edit the exact parameter names, source units, definitions and sample types in `scripts/lab_parameters.json`. Check the raw sheets independently and update the per-year reviewed counts and system count in `scripts/lab_verify.py` only after explaining the changes. Update `web/lab-model.mjs` for new unit handling, sample labels, example IDs or page size. Update the coverage text and tests. Verify the manifest and the downloadable source records before publishing the rebuilt collection with its readers. Each offline build checks the pinned coverage, membership, archive identities and data file hashes. The Python suite also scans every result and reconciles file and system counts.
 
 Select any edition, company, Act, province and dates directly in the lookup. The filters derive from the selected capture. The resulting link can be bookmarked to preserve the edition and filters. Network activity fetches public edition files. Search fields stay in the tab unless the visitor opens or shares a filtered link. Following a ledger filter link also saves the preceding search in browser history so Back restores the selection. Opening a bar or filtered link sends its URL to the site. Following a federal link opens the government site. The broad search includes case notes, aliases, reference numbers and laws. The advanced name field restricts matches to the reported name.
 

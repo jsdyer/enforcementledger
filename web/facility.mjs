@@ -97,6 +97,21 @@ function choose(id="",preset=new URLSearchParams()) {
   }
   selectSite(preset);
 }
+// Optional cross-link. Keep the inspection browser usable when the test index is unavailable.
+let testDirectory;
+async function testLink() {
+  const id=site.value, a=$("site-tests");
+  a.hidden=true;
+  if(!water)return;
+  try {
+    testDirectory??=fetch(new URL("lab/index.json",import.meta.url)).then(r=>r.json());
+    const tests=(await testDirectory).sites[id];
+    if(!tests||!water||site.value!==id)return;
+    a.textContent="Tap Water Lab · "+number(tests[1])+" test records for this system →";
+    a.href="?view=tap&site="+encodeURIComponent(id);
+    a.hidden=false;
+  } catch {testDirectory=undefined}
+}
 function selectSite(preset=new URLSearchParams()) {
   const item=data.sites[site.value];
   if(!item)return;
@@ -105,6 +120,7 @@ function selectSite(preset=new URLSearchParams()) {
   $("site-title").textContent=item.name;
   $("site-meta").textContent=water?["Ontario",item.place,"Drinking water system "+site.value].filter(Boolean).join(" · "):
     [item.address,item.place,"Ontario"].join(" · ");
+  testLink();
   const related=$("related-sites");
   const neighbours=water?[]:similarLabels(index,site.value);
   related.hidden=!neighbours.length;

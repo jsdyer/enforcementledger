@@ -9,6 +9,7 @@ import tempfile
 from urllib.parse import urlsplit
 
 from public_pages import publish_guides
+from lab_verify import verify as verify_lab
 from search_metadata import add_search_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -103,6 +104,7 @@ def build(root=ROOT):
     web = root / "web"
     if web.is_symlink() or any(p.is_symlink() for p in web.rglob("*")):
         raise ValueError("web/ must not contain symlinks")
+    verify_lab(web)
     with tempfile.TemporaryDirectory(prefix="coolcode-tool-") as temporary:
         stage = Path(temporary) / "site"
         shutil.copytree(web, stage)
